@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sideline Cam</string>
+
+    <string name="start_recording">Start recording</string>
+    <string name="stop_recording">Stop recording</string>
+    <string name="allow_background">Allow background recording</string>
+
+    <string name="hint_idle">Tap to record. Recording keeps going when you lock the phone or switch apps.</string>
+    <string name="hint_starting">Starting…</string>
+    <string name="hint_recording">Recording. Lock the phone or switch apps and it keeps going. Stop here or from the notification.</string>
+    <string name="hint_saving">Saving…</string>
+    <string name="hint_need_camera">Camera permission is needed. Tap here to allow it.</string>
+
+    <string name="channel_recording">Recording in progress</string>
+    <string name="channel_saved">Saved clips</string>
+    <string name="notif_recording_title">Recording</string>
+    <string name="notif_recording_text">Sideline Cam is recording in the background. Tap to open.</string>
+    <string name="notif_stop">Stop &amp; save</string>
+    <string name="notif_saved_title">Clip saved</string>
+    <string name="notif_problem_title">Recording stopped</string>
+
+    <string name="saved_ok">Saved to your gallery (Movies › Sideline Cam)</string>
+    <string name="saved_storage_full">Phone storage is full. The clip was saved up to that point.</string>
+    <string name="saved_camera_lost">Another app took the camera, so recording stopped. The clip was saved.</string>
+    <string name="saved_with_problem">Recording stopped because of an error. The clip was saved.</string>
+    <string name="not_saved_no_data">Nothing was recorded, so no clip was saved.</string>
+    <string name="not_saved">Recording failed and the clip could not be saved.</string>
+    <string name="camera_failed">Could not open the camera: %1$s</string>
+    <string name="start_failed">Could not start recording: %1$s</string>
+</resources>

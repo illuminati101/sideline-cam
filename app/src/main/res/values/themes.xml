@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="launcher_background">#16191E</color>
+    <color name="rec_red">#E53935</color>
+
+    <style name="Theme.SidelineCam" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:colorAccent">@color/rec_red</item>
+    </style>
+</resources>
