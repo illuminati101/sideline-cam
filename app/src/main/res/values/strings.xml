@@ -6,16 +6,23 @@
     <string name="stop_recording">Stop recording</string>
     <string name="allow_background">Allow background recording</string>
 
-    <string name="hint_idle">Tap to record. Recording keeps going when you lock the phone or switch apps.</string>
+    <string name="hint_idle">Tap the button or press a volume button to record. With the phone locked, the volume buttons start and stop recording.</string>
     <string name="hint_starting">Starting…</string>
-    <string name="hint_recording">Recording. Lock the phone or switch apps and it keeps going. Stop here or from the notification.</string>
+    <string name="hint_recording">Recording. Lock the phone or switch apps and it keeps going. Press a volume button (or this button) to stop and save.</string>
     <string name="hint_saving">Saving…</string>
     <string name="hint_need_camera">Camera permission is needed. Tap here to allow it.</string>
 
     <string name="channel_recording">Recording in progress</string>
     <string name="channel_saved">Saved clips</string>
     <string name="notif_recording_title">Recording</string>
-    <string name="notif_recording_text">Sideline Cam is recording in the background. Tap to open.</string>
+    <string name="notif_recording_text">With the phone locked, press a volume button to stop and save.</string>
+    <string name="notif_saving_title">Saving…</string>
+    <string name="notif_ready_title">Ready to record</string>
+    <string name="notif_ready_text">With the phone locked, press a volume button to start recording.</string>
+    <string name="notif_record">Record</string>
+    <string name="notif_close">Close</string>
+    <string name="notif_closed_title">Sideline Cam closed</string>
+    <string name="notif_closed_text">Closed after an hour without recording. Your volume buttons are back to normal.</string>
     <string name="notif_stop">Stop &amp; save</string>
     <string name="notif_saved_title">Clip saved</string>
     <string name="notif_problem_title">Recording stopped</string>

@@ -13,7 +13,10 @@ import android.os.Build
 import android.os.Bundle
 import android.os.IBinder
 import android.os.PowerManager
+import android.os.SystemClock
 import android.provider.Settings
+import android.util.Log
+import android.view.KeyEvent
 import android.view.OrientationEventListener
 import android.view.Surface
 import android.view.View
@@ -45,6 +48,7 @@ class MainActivity : ComponentActivity(), RecordingService.Listener {
     private var service: RecordingService? = null
     private var bound = false
     private var videoRotation = Surface.ROTATION_0
+    private var lastVolumeKeyAt = 0L
 
     private val connection = object : ServiceConnection {
         override fun onServiceConnected(name: ComponentName?, binder: IBinder?) {
@@ -147,6 +151,9 @@ class MainActivity : ComponentActivity(), RecordingService.Listener {
 
     override fun onResume() {
         super.onResume()
+        // Opening the app arms it: volume buttons control recording while the phone is locked,
+        // until you tap Close in the notification or swipe the app away.
+        if (hasPermission(Manifest.permission.CAMERA)) armService(startRecording = false)
         service?.attachPreview(previewView.surfaceProvider, displayRotation())
         batteryButton.visibility = if (isIgnoringBatteryOptimizations()) View.GONE else View.VISIBLE
     }
@@ -190,22 +197,53 @@ class MainActivity : ComponentActivity(), RecordingService.Listener {
 
     private fun onRecordClicked() {
         val s = service ?: return
-        when (s.state) {
-            RecordingService.State.IDLE -> {
-                if (!hasPermission(Manifest.permission.CAMERA)) {
-                    permissionLauncher.launch(requiredPermissions())
-                    return
-                }
-                ContextCompat.startForegroundService(
-                    this,
-                    Intent(this, RecordingService::class.java).setAction(RecordingService.ACTION_START)
-                )
-            }
-            RecordingService.State.STARTING,
-            RecordingService.State.RECORDING -> s.stopRecording()
-            RecordingService.State.STOPPING -> Unit
+        if (!hasPermission(Manifest.permission.CAMERA)) {
+            permissionLauncher.launch(requiredPermissions())
+            return
+        }
+        if (s.armed) {
+            s.toggleRecording()
+        } else if (s.state == RecordingService.State.IDLE) {
+            armService(startRecording = true)
         }
     }
+
+    private fun armService(startRecording: Boolean) {
+        try {
+            ContextCompat.startForegroundService(
+                this,
+                Intent(this, RecordingService::class.java)
+                    .setAction(RecordingService.ACTION_ARM)
+                    .putExtra(RecordingService.EXTRA_START_RECORDING, startRecording)
+            )
+        } catch (e: Exception) {
+            Log.e("SidelineCam", "Could not start the recording service", e)
+        }
+    }
+
+    // While the app is on screen the volume buttons work like a shutter button.
+    // (When the phone is locked, RecordingService handles them instead.)
+    override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
+        if (isVolumeKey(keyCode) && hasPermission(Manifest.permission.CAMERA)) {
+            if (event.repeatCount == 0 && recordButton.isEnabled) {
+                val now = SystemClock.elapsedRealtime()
+                if (now - lastVolumeKeyAt > 1000) {
+                    lastVolumeKeyAt = now
+                    onRecordClicked()
+                }
+            }
+            return true
+        }
+        return super.onKeyDown(keyCode, event)
+    }
+
+    override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
+        if (isVolumeKey(keyCode) && hasPermission(Manifest.permission.CAMERA)) return true
+        return super.onKeyUp(keyCode, event)
+    }
+
+    private fun isVolumeKey(keyCode: Int) =
+        keyCode == KeyEvent.KEYCODE_VOLUME_UP || keyCode == KeyEvent.KEYCODE_VOLUME_DOWN
 
     override fun onStateChanged(state: RecordingService.State) {
         when (state) {
